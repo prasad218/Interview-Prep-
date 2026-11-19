@@ -65,9 +65,6 @@ export default function Sidebar({
                 <span className="text-ink-100">Level</span>
                 <span className="text-gradient-brand">Up</span>
               </p>
-              <p className="text-[10px] text-ink-500 leading-tight truncate">
-                by <span className="text-gradient-brand font-semibold">Aakara.AI</span>
-              </p>
             </div>
             <button
               onClick={onClose}
@@ -173,10 +170,6 @@ export default function Sidebar({
                 </button>
               </div>
             )}
-            <div className="brand-badge">
-              <span className="brand-dot" />
-              A product from <span className="brand-name">Aakara.AI</span>
-            </div>
           </div>
         </div>
       </aside>

@@ -103,10 +103,6 @@ export default function PracticeChoice({ onQuickPractice, onBuildRoadmap, onOpen
         <InstallAppBanner className="w-full mt-6 text-left" />
         <WatchDemo className="w-full mt-3" />
 
-        <div className="brand-badge mt-8">
-          <span className="brand-dot" />
-          A product from <span className="brand-name">Aakara.AI</span>
-        </div>
       </div>
     </div>
   );

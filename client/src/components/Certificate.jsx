@@ -63,16 +63,16 @@ async function downloadCertificatePdf(certificate) {
   doc.setTextColor(150, 148, 160);
   const disclaimer =
     certificate.mode === "company" && certificate.company
-      ? `Issued by LevelUp (Aakara.AI) based on independent practice-test performance. ` +
+      ? `Issued by LevelUp based on independent practice-test performance. ` +
         `Not issued, endorsed by, or affiliated with ${certificate.company}.`
-      : `Issued by LevelUp (Aakara.AI) based on independent practice-test performance.`;
+      : `Issued by LevelUp based on independent practice-test performance.`;
   const lines = doc.splitTextToSize(disclaimer, pageWidth - 160);
   doc.text(lines, centerX, pageHeight - 60, { align: "center" });
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10);
   doc.setTextColor(124, 92, 255);
-  doc.text("LevelUp · Aakara.AI", centerX, pageHeight - 40, { align: "center" });
+  doc.text("LevelUp", centerX, pageHeight - 40, { align: "center" });
 
   doc.save(`levelup-certificate-${certificate.id}.pdf`);
 }
@@ -122,8 +122,8 @@ export default function Certificate({ certificate }) {
 
       <p className="text-[10px] text-ink-500 mt-4 max-w-md mx-auto leading-relaxed">
         {certificate.mode === "company" && certificate.company
-          ? `Issued by LevelUp (Aakara.AI) based on independent practice-test performance. Not issued, endorsed by, or affiliated with ${certificate.company}.`
-          : "Issued by LevelUp (Aakara.AI) based on independent practice-test performance."}
+          ? `Issued by LevelUp based on independent practice-test performance. Not issued, endorsed by, or affiliated with ${certificate.company}.`
+          : "Issued by LevelUp based on independent practice-test performance."}
       </p>
     </div>
   );

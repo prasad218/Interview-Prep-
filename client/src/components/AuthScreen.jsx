@@ -260,10 +260,6 @@ export default function AuthScreen({ onAdminLogin }) {
               </li>
             ))}
           </ul>
-          <div className="brand-badge w-fit mt-6">
-            <span className="brand-dot" />
-            A product from <span className="brand-name">Aakara.AI</span>
-          </div>
         </div>
       </div>
 

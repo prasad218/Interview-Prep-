@@ -1,12 +1,11 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="LevelUp - Make your move. A product from Aakara.AI" width="100%">
+  <img src="docs/images/banner.png" alt="LevelUp - Make your move." width="100%">
 </p>
 
 <h1 align="center">LevelUp</h1>
 
 <h3 align="center">Make your move.</h3>
 
-<p align="center"><i>A product from <b>Aakara.AI</b></i></p>
 
 <p align="center">
   <a href="https://interview-prep-1-bb0z.onrender.com/"><img src="https://img.shields.io/badge/%F0%9F%9A%80%20Live%20Link-Open%20LevelUp-2563eb?style=for-the-badge" alt="Live Link"></a>
@@ -34,7 +33,7 @@
 
 ## ✨ Overview
 
-**LevelUp** is an AI-powered career and interview preparation platform from **Aakara.AI**. It gives job seekers everything they need in one place:
+**LevelUp** is an AI-powered career and interview preparation platform. It gives job seekers everything they need in one place:
 
 - 🤖 An **Inbuilt Agentic AI** that rewrites your resume for you
 - 🗺️ A personalized **day-by-day prep roadmap**
@@ -159,7 +158,7 @@ Pass a test and download a **PDF certificate** and badge for your profile.
   <img src="docs/images/certificate.png" alt="Certificate of Readiness awarded on passing a test" width="80%">
 </p>
 
-> ℹ️ The certificate is issued by LevelUp (Aakara.AI) based on practice-test performance. It is not an official credential from any company, and the certificate says so.
+> ℹ️ The certificate is issued by LevelUp based on practice-test performance. It is not an official credential from any company, and the certificate says so.
 
 ---
 
@@ -181,7 +180,7 @@ Pass a test and download a **PDF certificate** and badge for your profile.
 
 ## 💡 About
 
-**LevelUp** is built by **Aakara.AI** to help candidates prepare with a plan, practice with feedback, and walk into interviews ready.
+**LevelUp** is built to help candidates prepare with a plan, practice with feedback, and walk into interviews ready.
 
 <br>
 
@@ -191,4 +190,3 @@ Pass a test and download a **PDF certificate** and badge for your profile.
 
 <p align="center"><b>LevelUp</b> &nbsp;|&nbsp; Make your move.</p>
 
-<p align="center"><sub>A product from <b>Aakara.AI</b></sub></p>
