@@ -5,6 +5,13 @@ import { ArrowRight, PartyPopper } from "lucide-react";
 
 export default function TestCenter({ user, preselectedCompany, onConsumePreselect, onGoRoadmap }) {
   const [stage, setStage] = useState("select"); // "select" | "quiz" | "result"
+
+  // Hides the "Take a break" button while a session is running.
+  useEffect(() => {
+    if (stage !== "quiz") return;
+    document.body.dataset.busy = "1";
+    return () => { delete document.body.dataset.busy; };
+  }, [stage]);
   const [mode, setMode] = useState("role");
   const [company, setCompany] = useState(preselectedCompany || "");
   const [test, setTest] = useState(null); // { testId, questions, role, mode, company }

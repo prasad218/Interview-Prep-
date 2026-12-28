@@ -204,6 +204,13 @@ function AiAvatar({ speaking }) {
 export default function LiveInterview({ models, model, onModelChange }) {
   const { user, setUser, refreshUser } = useAuth();
   const [phase, setPhase] = useState("setup"); // "setup" | "live" | "report"
+
+  // Hides the "Take a break" button while a session is running.
+  useEffect(() => {
+    if (phase !== "live") return;
+    document.body.dataset.busy = "1";
+    return () => { delete document.body.dataset.busy; };
+  }, [phase]);
   const [paywall, setPaywall] = useState(null); // set when out of credits
 
   // --- Redeem-code state (paywall) ---

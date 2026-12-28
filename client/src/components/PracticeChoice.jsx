@@ -1,3 +1,4 @@
+import BreakZone from "./BreakZone.jsx";
 import logo from "../assets/logo.png";
 import InstallAppBanner from "./InstallAppBanner.jsx";
 import WatchDemo from "./WatchDemo.jsx";
@@ -98,6 +99,7 @@ export default function PracticeChoice({ onQuickPractice, onBuildRoadmap, onOpen
               </span>
             </button>
           )}
+          <BreakZone card />
         </div>
 
         <InstallAppBanner className="w-full mt-6 text-left" />
