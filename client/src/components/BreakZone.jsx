@@ -178,8 +178,8 @@ export default function BreakZone({ card = false }) {
         </button>
       ) : (
         <button onClick={() => setOpen(true)} aria-label="Take a break" title="Take a break"
-          className="break-fab fixed right-4 bottom-24 z-20 w-11 h-11 rounded-full bg-brand-gradient text-white shadow-glow flex items-center justify-center">
-          <Gamepad2 className="w-5 h-5" />
+          className="break-fab fixed right-4 bottom-24 z-20 h-11 px-4 gap-2 text-sm font-semibold rounded-full bg-brand-gradient text-white shadow-glow flex items-center justify-center">
+          <Gamepad2 className="w-5 h-5" /> Take a break
         </button>
       )}
       <style>{"body[data-busy] .break-fab{display:none}"}</style>

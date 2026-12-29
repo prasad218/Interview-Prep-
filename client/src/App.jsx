@@ -1,4 +1,3 @@
-import BreakZone from "./components/BreakZone.jsx";
 import { useEffect, useState, useCallback, useRef } from "react";
 import { Map, X } from "lucide-react";
 import Sidebar from "./components/Sidebar.jsx";
@@ -313,7 +312,6 @@ function MainApp({ agentOnly = false, onExitAgent }) {
 
   return (
     <div className="h-screen w-screen flex bg-base-950 selection:bg-accent/30 selection:text-white">
-      <BreakZone />
       <Sidebar
         open={sidebarOpen}
         conversations={conversations}
