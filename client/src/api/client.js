@@ -358,3 +358,13 @@ export async function sendMessageStream({ conversationId, content, model }, call
     }
   }
 } 
+// --------------------------------------------------------------- Skill gap
+
+export async function checkSkillGap(payload) {
+  const res = await fetch(`${BASE}/skill-gap`, {
+    method: "POST",
+    headers: authHeaders(),
+    body: JSON.stringify(payload),
+  });
+  return json(res);
+}

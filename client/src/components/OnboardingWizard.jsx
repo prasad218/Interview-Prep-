@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { X, Map, ArrowLeft, ArrowRight, Check, Sparkles } from "lucide-react";
+import SkillGap from "./SkillGap.jsx";
 import * as api from "../api/client.js";
 import { useAuth } from "../context/AuthContext.jsx";
 
@@ -288,6 +289,8 @@ export default function OnboardingWizard({ onDone, initialProfile, onCancel, onO
             </p>
             <CompanyChips companies={companies} setCompanies={setCompanies} />
           </div>
+
+          <SkillGap resumeText={resumeText} targetRole={targetRole} />
 
           {error && (
             <div className="bg-signal-rose/10 border border-signal-rose/30 text-signal-rose text-sm rounded-xl px-4 py-3">
