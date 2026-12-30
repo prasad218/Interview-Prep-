@@ -33,7 +33,7 @@ router.post("/", requireAuth, async (req, res) => {
     const out = await chatCompletionJSON({
       model: getModel(),
       temperature: 0.2,
-      maxTokens: 2000,
+      maxTokens: 6500,
       messages: [
         {
           role: "system",
@@ -64,7 +64,8 @@ router.post("/", requireAuth, async (req, res) => {
     res.json(result);
   } catch (err) {
     console.error("Skill gap check failed:", err.message);
-    res.status(502).json({ error: "Could not check your skills right now. Please try again." });
+    const msg = err.message === "empty result" ? "The AI gave an unusable answer. Please try again." : err.message;
+    res.status(502).json({ error: msg });
   }
 });
 
