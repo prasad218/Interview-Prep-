@@ -363,7 +363,7 @@ export async function sendMessageStream({ conversationId, content, model }, call
 export async function checkSkillGap(payload) {
   const res = await fetch(`${BASE}/skill-gap`, {
     method: "POST",
-    headers: authHeaders(),
+    headers: authHeaders({ "Content-Type": "application/json" }),
     body: JSON.stringify(payload),
   });
   return json(res);

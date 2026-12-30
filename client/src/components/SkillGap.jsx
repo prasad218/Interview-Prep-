@@ -14,7 +14,7 @@ export default function SkillGap({ resumeText, targetRole }) {
   const [error, setError] = useState(null);
 
   // An old result no longer applies once the inputs change.
-  useEffect(() => setResult(null), [resumeText, targetRole, job]);
+  useEffect(() => { setResult(null); setError(null); }, [resumeText, targetRole, job]);
 
   const check = async () => {
     if (!resumeText.trim() || !targetRole.trim()) {
