@@ -87,3 +87,14 @@ const server = app.listen(PORT, () => {
 server.keepAliveTimeout = 120 * 1000;
 server.headersTimeout = 121 * 1000;
 
+
+// Keeps a free Render instance awake by calling its own public address.
+// Render sets RENDER_EXTERNAL_URL itself, so this does nothing on your computer.
+const selfUrl = process.env.RENDER_EXTERNAL_URL;
+if (selfUrl) {
+  setInterval(() => {
+    fetch(`${selfUrl}/api/health`, { signal: AbortSignal.timeout(30000) }).catch((err) =>
+      console.error("Keep-awake ping failed:", err.message)
+    );
+  }, 10 * 60 * 1000);
+}
