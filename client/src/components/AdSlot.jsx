@@ -8,13 +8,15 @@ const today = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
 
 export default function AdSlot({ onCreateAccount }) {
   const ad = ADS.find((a) => a.start <= today() && today() <= a.end);
-  const button = "mt-2.5 inline-block rounded-lg bg-brand-gradient px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90";
+  const button = "shrink-0 rounded-lg bg-brand-gradient px-3 py-2 text-xs font-semibold text-white hover:opacity-90";
 
   return (
-    <div className="mt-6 rounded-2xl border border-accent/40 bg-brand-gradient-soft p-4 text-left">
-      <p className="text-[11px] text-ink-500 mb-1">{ad ? "Sponsored" : "From LevelUp"}</p>
+    <div className="mt-4 flex items-center gap-3 rounded-2xl border border-accent/30 bg-brand-gradient-soft p-4 text-left">
+      <div className="flex-1 min-w-0">
+      <p className="text-[11px] text-ink-500 mb-0.5">{ad ? "Sponsored" : "From LevelUp"}</p>
       <p className="font-display font-semibold text-sm text-ink-100">{ad ? ad.name : "New to LevelUp?"}</p>
       <p className="text-xs text-ink-300 mt-0.5">{ad ? ad.text : "Your first live mock interview is free."}</p>
+      </div>
       {ad ? (
         <a href={ad.url} target="_blank" rel="noopener noreferrer sponsored" className={button}>{ad.button}</a>
       ) : (

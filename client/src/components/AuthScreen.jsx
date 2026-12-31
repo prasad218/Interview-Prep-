@@ -230,7 +230,7 @@ export default function AuthScreen({ onAdminLogin }) {
           <div className="flex items-center gap-8 min-h-0">
             <div className="flex-1 min-w-0">
               <h1 className="font-display font-extrabold text-4xl xl:text-5xl 2xl:text-6xl leading-[1.05] text-ink-100">
-                Make your move.
+                Make your <span className="text-gradient-brand">move.</span>
               </h1>
               <p className="text-ink-300 text-[15px] mt-4 max-w-md leading-relaxed">
                 Upload your resume once. Get a personalized day-by-day roadmap, practice with live AI mock interviews, take company-specific tests, and earn a certificate when you're ready.
@@ -241,7 +241,7 @@ export default function AuthScreen({ onAdminLogin }) {
         ) : (
           <div>
             <h1 className="font-display font-extrabold text-4xl xl:text-5xl 2xl:text-6xl leading-[1.05] text-ink-100">
-              Make your move.
+              Make your <span className="text-gradient-brand">move.</span>
             </h1>
             <p className="text-ink-300 text-[15px] mt-4 max-w-md leading-relaxed">
               Upload your resume once. Get a personalized day-by-day roadmap, practice with live AI mock interviews, take company-specific tests, and earn a certificate when you're ready.
@@ -253,9 +253,9 @@ export default function AuthScreen({ onAdminLogin }) {
         )}
 
         <div>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2.5">
+          <ul className="flex flex-wrap gap-2">
             {FEATURES.map((f) => (
-              <li key={f.title} className="flex items-center gap-2 text-[13px] text-ink-300">
+              <li key={f.title} className="flex items-center gap-2 rounded-full border border-base-600 bg-base-800/60 px-3.5 py-1.5 text-[13px] text-ink-300">
                 <f.icon className="w-4 h-4 text-accent-soft shrink-0" strokeWidth={2.25} />
                 {f.title}
               </li>
@@ -265,8 +265,9 @@ export default function AuthScreen({ onAdminLogin }) {
       </div>
 
       {/* Form panel */}
-      <div className="flex-1 flex items-center justify-center p-6 sm:p-10">
-        <div className="w-full max-w-sm">
+      <div className="relative flex-1 flex items-center justify-center p-4 sm:p-8">
+        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-gradient opacity-[0.12] blur-3xl" />
+        <div className="relative w-full max-w-md">
           <div className="lg:hidden flex flex-col items-center gap-1.5 mb-8">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl overflow-hidden shrink-0 shadow-glow-sm">
@@ -280,6 +281,7 @@ export default function AuthScreen({ onAdminLogin }) {
             <p className="text-sm text-ink-500">Make your move.</p>
           </div>
 
+          <div className="rounded-3xl border border-base-600 bg-base-900/70 backdrop-blur-xl p-5 sm:p-7 shadow-2xl shadow-black/40">
           <div className="flex items-center bg-base-800 border border-base-600 rounded-xl p-1 mb-6 text-sm">
             <button
               onClick={() => setMode("login")}
@@ -303,7 +305,7 @@ export default function AuthScreen({ onAdminLogin }) {
             </button>
           </div>
 
-          <h2 className="font-display font-bold text-xl mb-1">
+          <h2 className="font-display font-bold text-2xl mb-1">
             {mode === "login" ? "Welcome back" : "Start your prep"}
           </h2>
           <p className="text-sm text-ink-500 mb-6">
@@ -322,7 +324,7 @@ export default function AuthScreen({ onAdminLogin }) {
                   required
                   placeholder="XXXX-XXXX"
                   autoCapitalize="characters"
-                  className="w-full bg-base-800 border border-base-600 rounded-lg px-3 py-2.5 text-sm text-ink-100 placeholder:text-ink-500 outline-none focus:border-accent font-mono tracking-widest"
+                  className="w-full bg-base-800 border border-base-600 rounded-xl px-3.5 py-3 text-sm text-ink-100 placeholder:text-ink-500 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30 font-mono tracking-widest"
                 />
               </div>
             )}
@@ -335,7 +337,7 @@ export default function AuthScreen({ onAdminLogin }) {
                 required
                 minLength={8}
                 placeholder={mode === "signup" ? "At least 8 characters" : "••••••••"}
-                className="w-full bg-base-800 border border-base-600 rounded-lg px-3 py-2.5 text-sm text-ink-100 placeholder:text-ink-500 outline-none focus:border-accent"
+                className="w-full bg-base-800 border border-base-600 rounded-xl px-3.5 py-3 text-sm text-ink-100 placeholder:text-ink-500 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30"
               />
             </div>
             {mode === "signup" && (
@@ -348,7 +350,7 @@ export default function AuthScreen({ onAdminLogin }) {
                   required
                   minLength={8}
                   placeholder="Type it again"
-                  className="w-full bg-base-800 border border-base-600 rounded-lg px-3 py-2.5 text-sm text-ink-100 placeholder:text-ink-500 outline-none focus:border-accent"
+                  className="w-full bg-base-800 border border-base-600 rounded-xl px-3.5 py-3 text-sm text-ink-100 placeholder:text-ink-500 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30"
                 />
               </div>
             )}
@@ -362,7 +364,7 @@ export default function AuthScreen({ onAdminLogin }) {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-xl bg-brand-gradient hover:opacity-90 shadow-glow-sm disabled:opacity-50 transition-opacity px-4 py-2.5 text-sm font-semibold text-white"
+              className="w-full rounded-xl bg-brand-gradient hover:opacity-90 shadow-glow disabled:opacity-50 transition hover:-translate-y-0.5 px-4 py-3 text-sm font-semibold text-white"
             >
               {submitting
                 ? "Please wait…"
@@ -372,20 +374,22 @@ export default function AuthScreen({ onAdminLogin }) {
             </button>
           </form>
 
-          <p className="text-[11px] text-ink-500 text-center mt-8">
+          <p className="text-[11px] text-ink-500 text-center mt-5 leading-relaxed">
             By continuing you agree this is a preparation tool — certificates
             issued here reflect practice performance and aren't official
             credentials from any company.
           </p>
-          <p className="text-[11px] text-ink-500 text-center mt-2">
+          <p className="text-[11px] text-ink-500 text-center mt-2 leading-relaxed">
             What you type or upload here, such as your resume, is sent to
             third-party AI services to generate your results. Avoid including
             ID numbers or passwords.
           </p>
 
+          </div>
+
           <AdSlot onCreateAccount={() => { setMode("signup"); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
 
-          <InstallAppBanner className="mt-6" />
+          <InstallAppBanner className="mt-3" />
           {!wide && <WatchDemo className="mt-3" />}
 
           {onAdminLogin && (
