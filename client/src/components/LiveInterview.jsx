@@ -1,3 +1,4 @@
+import UpsellCard from "./UpsellCard.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import * as api from "../api/client.js";
 import ResumeSetupForm, { INTERVIEW_CATEGORIES } from "./ResumeSetupForm.jsx";
@@ -851,6 +852,8 @@ export default function LiveInterview({ models, model, onModelChange }) {
               ))}
             </div>
           </div>
+
+          {locked && <UpsellCard onSeeOffer={resetAll} />}
         </div>
       </div>
     );
