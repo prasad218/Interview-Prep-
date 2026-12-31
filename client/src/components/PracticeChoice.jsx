@@ -1,3 +1,5 @@
+import ShareRow from "./ShareRow.jsx";
+import PromoCard from "./PromoCard.jsx";
 import BreakZone from "./BreakZone.jsx";
 import logo from "../assets/logo.png";
 import InstallAppBanner from "./InstallAppBanner.jsx";
@@ -100,6 +102,8 @@ export default function PracticeChoice({ onQuickPractice, onBuildRoadmap, onOpen
             </button>
           )}
           <BreakZone card />
+          <PromoCard onQuickPractice={onQuickPractice} onOpenAgent={onOpenAgent} />
+          <ShareRow />
         </div>
 
         <InstallAppBanner className="w-full mt-6 text-left" />
