@@ -1,3 +1,4 @@
+import NavActions from "./NavActions.jsx";
 import ModelSelector from "./ModelSelector.jsx";
 import { Menu, ArrowLeft } from "lucide-react";
 
@@ -20,6 +21,7 @@ export default function Header({
   view,
   onViewChange,
   onBack,
+  onHome,
 }) {
   return (
     <header className="shrink-0 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3 sm:px-4 py-2 md:h-14 md:py-0 border-b border-base-700 glass-panel">
@@ -80,6 +82,8 @@ export default function Header({
           <ModelSelector models={models} value={model} onChange={onModelChange} />
         )}
       </div>
+
+      <NavActions onHome={onHome} />
     </header>
   );
 }

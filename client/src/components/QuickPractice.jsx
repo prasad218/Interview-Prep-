@@ -1,5 +1,6 @@
+import NavActions from "./NavActions.jsx";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import * as api from "../api/client.js";
 import InterviewPrep from "./InterviewPrep.jsx";
 import LiveInterview from "./LiveInterview.jsx";  
@@ -20,15 +21,6 @@ export default function QuickPractice({ onBuildRoadmap, onBack, onOpenAgent }) {
     <div className="h-screen w-screen flex flex-col bg-base-950">
       <header className="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-base-700">
         <div className="flex items-center gap-2.5 min-w-0">
-          {onBack && (
-            <button
-              onClick={onBack}
-              title="Back"
-              className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-ink-400 hover:text-ink-100 hover:bg-base-800 transition-colors"
-            >
-              <ArrowLeft className="w-[18px] h-[18px]" strokeWidth={2} />
-            </button>
-          )}
           <div className="w-8 h-8 rounded-lg overflow-hidden shrink-0">
             <img src={logo} alt="LevelUp" className="w-full h-full object-contain" />
           </div>
@@ -38,6 +30,7 @@ export default function QuickPractice({ onBuildRoadmap, onBack, onOpenAgent }) {
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
+          <NavActions onHome={onBack} />
           <div className="hidden sm:flex items-center rounded-lg border border-base-600 bg-base-800/60 p-0.5">
             <button
               onClick={() => setMode("interview")}

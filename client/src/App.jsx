@@ -66,11 +66,12 @@ const RESUMABLE_VIEWS = ["roadmap", "test", "interview", "live", "chat"];
 // chat (the other tabs need a profile), with a Back button to the start
 // screen. Their screen isn't saved as a "last location", so building a
 // roadmap later doesn't land them back in the chat.
-function MainApp({ agentOnly = false, onExitAgent }) {
+function MainApp({ agentOnly = false, onExitAgent, onHome, initialView }) {
   const { user, setUser, logout } = useAuth();
   const [editingProfile, setEditingProfile] = useState(false);
   const [view, setView] = useState(() => {
     if (agentOnly) return "chat";
+    if (initialView) return initialView;
     const savedView = user?.lastLocation?.view;
     return RESUMABLE_VIEWS.includes(savedView) ? savedView : "roadmap";
   }); // "roadmap" | "test" | "interview" | "live" | "chat"
@@ -347,7 +348,7 @@ function MainApp({ agentOnly = false, onExitAgent }) {
                   setView(v);
                 }
           }
-          onBack={agentOnly ? onExitAgent : undefined}
+          onHome={agentOnly ? onExitAgent : onHome}
         />
 
         {error && view === "chat" && (
@@ -423,6 +424,17 @@ export default function App() {
   const { user, checkingSession } = useAuth();
   const [entryChoice, setEntryChoice] = useState(null); // null | "quick" | "roadmap" | "agent"
   const [showAdmin, setShowAdmin] = useState(false);
+  // For people who already have a roadmap: null = start where they left off,
+  // "home" = the start screen, anything else = the section picked there.
+  const [section, setSection] = useState(null);
+
+  // The next person to sign in starts fresh.
+  useEffect(() => {
+    if (!user) {
+      setSection(null);
+      setEntryChoice(null);
+    }
+  }, [user]);
 
   // Admin is a separate, non-candidate view gated by a shared secret (not
   // the regular login-code/password auth) — see components/AdminPanel.jsx.
@@ -466,5 +478,24 @@ export default function App() {
       />
     );
   }
-  return <MainApp />;
+  const goHome = () => setSection("home");
+  if (section === "home") {
+    return (
+      <PracticeChoice
+        onQuickPractice={() => setSection("quick")}
+        onBuildRoadmap={() => setSection("roadmap")}
+        onOpenAgent={() => setSection("chat")}
+      />
+    );
+  }
+  if (section === "quick") {
+    return (
+      <QuickPractice
+        onBuildRoadmap={() => setSection("roadmap")}
+        onOpenAgent={() => setSection("chat")}
+        onBack={goHome}
+      />
+    );
+  }
+  return <MainApp onHome={goHome} initialView={section} />;
 } 
