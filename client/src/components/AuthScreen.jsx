@@ -4,6 +4,7 @@ import * as api from "../api/client.js";
 import { setToken } from "../api/authToken.js";
 import logo from "../assets/logo.png";
 import ProgressRing from "./ProgressRing.jsx";
+import AdSlot from "./AdSlot.jsx";
 import InstallAppBanner from "./InstallAppBanner.jsx";
 import WatchDemo from "./WatchDemo.jsx";
 import { Map, Mic, Building2, Award, KeyRound, Check, ArrowRight } from "lucide-react";
@@ -381,6 +382,8 @@ export default function AuthScreen({ onAdminLogin }) {
             third-party AI services to generate your results. Avoid including
             ID numbers or passwords.
           </p>
+
+          <AdSlot onCreateAccount={() => { setMode("signup"); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
 
           <InstallAppBanner className="mt-6" />
           {!wide && <WatchDemo className="mt-3" />}
