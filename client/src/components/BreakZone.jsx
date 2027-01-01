@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Gamepad2, X } from "lucide-react";
+import { useAuth } from "../context/AuthContext.jsx";
 
 const load = (k) => { try { return Number(localStorage.getItem(k)) || 0; } catch { return 0; } };
 const save = (k, v) => { try { localStorage.setItem(k, String(v)); } catch { /* storage blocked */ } };
@@ -164,6 +165,9 @@ function BreakModal({ onClose }) {
 
 export default function BreakZone({ card = false }) {
   const [open, setOpen] = useState(false);
+  const { user } = useAuth();
+  // The floating button would cover the sign-in page, so it waits for sign-in.
+  if (!card && !user) return null;
   return (
     <>
       {card ? (
