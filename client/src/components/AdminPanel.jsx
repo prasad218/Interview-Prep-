@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
+import AdminStats from "./AdminStats.jsx";
 import * as api from "../api/client.js";
 import { getAdminSecret, setAdminSecret } from "../api/adminAuth.js";
 import logo from "../assets/logo.png";
@@ -314,6 +315,8 @@ function AdminDashboard({ secret, onLogout }) {
             {error}
           </div>
         )}
+
+        <AdminStats secret={secret} />
 
         {/* Stats */}
         <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-5 sm:mb-6">

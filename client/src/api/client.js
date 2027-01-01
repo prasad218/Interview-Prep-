@@ -368,3 +368,18 @@ export async function checkSkillGap(payload) {
   });
   return json(res);
 }
+
+// --------------------------------------------------------------- Visit stats
+
+export function trackVisit(payload) {
+  fetch(`${BASE}/stats/visit`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  }).catch(() => {}); // counting must never disturb the visitor
+}
+
+export async function adminStats(secret) {
+  const res = await fetch(`${BASE}/stats`, { headers: adminHeaders(secret) });
+  return json(res);
+}
