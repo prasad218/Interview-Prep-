@@ -129,3 +129,12 @@
     @apply border-l-2 border-accent-dim pl-3 text-ink-300 italic mb-3;
   }
 }
+
+/* Phones: fit the visible screen, even with the browser's address bar showing. */
+@supports (height: 100dvh) {
+  .h-screen { height: 100dvh; }
+}
+/* iPhones zoom the page when a box with small text is tapped. */
+@media (max-width: 640px) {
+  input, textarea, select { font-size: 16px !important; }
+}

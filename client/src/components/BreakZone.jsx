@@ -182,7 +182,7 @@ export default function BreakZone({ card = false }) {
         </button>
       ) : (
         <button onClick={() => setOpen(true)} aria-label="Take a break" title="Take a break"
-          className="break-fab group fixed right-4 bottom-24 z-20 rounded-full bg-brand-gradient p-px shadow-glow transition-transform hover:-translate-y-1 active:scale-95">
+          className="break-fab group fixed right-2 bottom-20 sm:right-4 sm:bottom-24 z-20 scale-90 sm:scale-100 opacity-90 rounded-full bg-brand-gradient p-px shadow-glow transition-transform hover:-translate-y-1 active:scale-95">
           <span className="flex items-center gap-2.5 rounded-full bg-base-900/95 backdrop-blur p-1.5 sm:pr-4">
             <span className="w-9 h-9 rounded-full bg-brand-gradient flex items-center justify-center text-white">
               <Gamepad2 className="w-5 h-5 transition-transform group-hover:-rotate-12" />
@@ -194,7 +194,7 @@ export default function BreakZone({ card = false }) {
           </span>
         </button>
       )}
-      <style>{"body[data-busy] .break-fab{display:none}"}</style>
+      <style>{"body[data-busy] .break-fab, body:has([data-start]) .break-fab{display:none}"}</style>
       {open && <BreakModal onClose={() => setOpen(false)} />}
     </>
   );

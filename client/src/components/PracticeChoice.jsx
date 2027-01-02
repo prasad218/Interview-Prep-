@@ -101,6 +101,7 @@ export default function PracticeChoice({ onQuickPractice, onBuildRoadmap, onOpen
               </span>
             </button>
           )}
+          <span data-start hidden />
           <BreakZone card />
           <PromoCard onQuickPractice={onQuickPractice} onOpenAgent={onOpenAgent} />
           <ShareRow />
